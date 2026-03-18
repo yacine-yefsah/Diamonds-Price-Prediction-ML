@@ -1,27 +1,73 @@
-# 💎 Diamonds Price Prediction - Machine Learning
+# Diamonds Price Prediction — Machine Learning
 
-## 📌 Description du Projet
-Ce projet analyse les caractéristiques physiques et qualitatives de plus de 50 000 diamants pour prédire leur prix de marché. Il s'agit d'un projet de **Régression Avancée** réalisé dans le cadre de mon Master 1 Statistique Appliquée (SAAD) à l'Université de Caen Normandie.
+## Contexte
 
-## 🛠️ Stack Technique
-* **Langage :** Python
-* **Librairies :** Pandas, Seaborn (EDA), Scikit-Learn (Modeling)
-* **Algorithme :** Random Forest Regressor
+Ce projet analyse les caracteristiques physiques et qualitatives de plus de 50 000 diamants pour predire leur prix de marche. Il a ete realise dans le cadre du Master 1 Statistique Appliquee (SAAD) a l'Universite de Caen Normandie.
 
-## 📊 Étapes Clés de l'Analyse
-1. **Exploratory Data Analysis (EDA) :** Visualisation des distributions de prix et des corrélations (Carat, Dimensions).
-2. **Preprocessing :** Encodage des variables catégorielles (*Cut, Color, Clarity*) via One-Hot Encoding pour intégrer les critères de qualité au modèle.
-3. **Modélisation :** Entraînement d'une forêt aléatoire pour capturer les relations non-linéaires entre les variables.
+## Objectifs
 
-## 📈 Résultats du Modèle
-* **Score R² : 0.9805** (Le modèle explique 98% de la variance du prix).
-* **RMSE : 556.67 $** (Erreur moyenne résiduelle).
-* **Insight principal :** Le poids (carat) est le prédicteur n°1, mais l'interaction avec la clarté et la couleur est ce qui définit les prix premium.
+- Analyser les distributions et correlations entre les caracteristiques des diamants
+- Preparer et encoder les variables categorielle pour la modelisation
+- Construire un modele de regression capable de predire le prix avec precision
+- Identifier les variables les plus influentes sur le prix
 
-## 🚀 Installation & Usage
-1. Cloner le repo : `git clone https://github.com/ton-pseudo/Diamonds-ML.git`
-2. Lancer le notebook sur Google Colab ou Jupyter.
-3. Les données sont chargées automatiquement via Seaborn : `sns.load_dataset('diamonds')`.
+## Stack Technique
 
----
-*Projet réalisé par Yacine YEFSAH - Étudiant en M1 SAAD, Université de Caen Normandie.*
+| Outil | Usage |
+|---|---|
+| Python | Langage principal |
+| Pandas | Manipulation des donnees |
+| Seaborn / Matplotlib | Visualisation et EDA |
+| Scikit-Learn | Modelisation et evaluation |
+
+## Structure du Projet
+```
+Diamonds-Price-Prediction-ML/
+├── README.md
+└── diamonds_price_prediction_ml.ipynb   # Notebook complet EDA + Modelisation
+```
+
+## Donnees
+
+Le dataset contient 53 940 diamants avec les variables suivantes :
+
+| Variable | Type | Description |
+|---|---|---|
+| carat | Numerique | Poids du diamant |
+| cut | Categorielle | Qualite de la taille (Fair a Ideal) |
+| color | Categorielle | Couleur (D a J) |
+| clarity | Categorielle | Clarte (I1 a IF) |
+| depth | Numerique | Profondeur totale en % |
+| table | Numerique | Largeur du dessus en % |
+| x, y, z | Numerique | Dimensions en mm |
+| price | Numerique | Prix en USD (variable cible) |
+
+## Methodologie
+
+**1 — Analyse Exploratoire (EDA)**
+Visualisation des distributions de prix, analyse des correlations entre le carat et le prix, etude de l'impact de la qualite de taille, couleur et clarte sur les prix.
+
+**2 — Preprocessing**
+Encodage One-Hot des variables categorielle (cut, color, clarity). Pas de valeurs manquantes dans ce dataset.
+
+**3 — Modelisation**
+Entrainement d'un Random Forest Regressor pour capturer les relations non-lineaires entre les variables. Split 80/20 train/test.
+
+## Resultats
+
+| Metrique | Valeur |
+|---|---|
+| R² | 0.9805 |
+| RMSE | 556.67 USD |
+
+Le modele explique 98% de la variance du prix des diamants.
+
+## Insights Principaux
+
+- Le carat est le predicteur numero 1 du prix
+- L'interaction entre la clarte et la couleur definit les prix premium
+- Les diamants de qualite Ideal avec une clarte IF atteignent des prix exponentiellement superieurs
+
+## Auteur
+
+Yacine Yefsah — Master 1 Statistique Appliquee, Universite de Caen Normandie
